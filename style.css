@@ -528,3 +528,49 @@ h3{font-size:1.35rem;line-height:1.1}
   #triagem h1{font-size:7.4rem}
   h2{font-size:4.9rem}
 }
+
+/* ===== mural da equipe ===== */
+.mural{position:relative;border-radius:var(--r);overflow:hidden;padding:30px 14px 14px;color:#fff;background:linear-gradient(120deg,#0a0c1b,#121a42 38%,#0e1229 68%,#0a0c1b);background-size:220% 220%;animation:mslide 16s ease-in-out infinite alternate}
+@keyframes mslide{to{background-position:100% 100%}}
+.mbg i{position:absolute;border-radius:50%;filter:blur(70px);animation:mfloat 13s ease-in-out infinite alternate}
+.mbg i:nth-child(1){width:60%;aspect-ratio:1;left:-18%;top:-6%;background:#243a9a;opacity:.5}
+.mbg i:nth-child(2){width:55%;aspect-ratio:1;right:-20%;top:30%;background:#1c2b78;opacity:.55;animation-duration:17s;animation-direction:alternate-reverse}
+.mbg i:nth-child(3){width:50%;aspect-ratio:1;left:10%;bottom:-8%;background:#dbbb9f;opacity:.15;animation-duration:19s}
+.mbg i:nth-child(4){width:34%;aspect-ratio:1;right:4%;top:-8%;background:#dbbb9f;opacity:.13;animation-duration:15s;animation-direction:alternate-reverse}
+@keyframes mfloat{to{transform:translate(9%,7%) scale(1.18)}}
+.mhead{position:relative;padding:0 6px}
+.mural .kick{color:var(--gold)}
+.mural h2{color:#fff}
+.mlg{display:none}
+.mgrid{position:relative;display:grid;gap:14px;margin-top:22px}
+.mc{position:relative;border-radius:var(--r);overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);transition-delay:var(--d,0s)}
+.mc::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;z-index:3;background:linear-gradient(90deg,#dbbb9f,#fff1de,#c39570,#dbbb9f);background-size:300% 100%;animation:mbar 6s linear infinite}
+@keyframes mbar{to{background-position:300% 0}}
+.mph{position:relative;aspect-ratio:358/400;overflow:hidden}
+.mph img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;animation:mzoom 11s ease-in-out infinite alternate;will-change:transform}
+@keyframes mzoom{to{transform:scale(1.06)}}
+.mph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,rgba(14,18,41,0),rgba(14,18,41,.92))}
+.min{padding:20px 22px 22px}
+.mc h3{font-family:var(--fd);font-weight:300;font-size:1.85rem;line-height:1.04;letter-spacing:-.02em;color:#fff;margin:0}
+.mc h3 span,.mc h3 b{display:block}
+.mc h3 b{font-weight:800;font-size:2.05rem}
+#equipe .mfl{font-size:.86rem;color:rgba(255,255,255,.55);margin-top:8px}
+.mhr{display:block;height:1px;margin:14px 0 12px;background:linear-gradient(90deg,var(--gold),rgba(219,187,159,0))}
+#equipe .moab{font-weight:700;font-size:1.18rem;color:var(--gold)}
+#equipe .mar{font-size:1.05rem;color:rgba(255,255,255,.88);margin-top:4px}
+@media(min-width:700px){.mgrid{grid-template-columns:1fr 1fr}.mural{padding:36px 22px 22px}}
+@media(min-width:1024px){
+  #equipe .col{display:block}
+  .mural{padding:56px 48px 48px}
+  .mhead{display:flex;justify-content:space-between;align-items:flex-start;padding:0}
+  .mlg{display:block;width:250px;height:auto;margin-top:4px}
+  .mgrid{grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
+  .mph{aspect-ratio:414/468}
+  .mc{transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .3s,opacity .7s}
+  .mc:hover{transform:translateY(-8px);border-color:rgba(219,187,159,.55)}
+  .mc h3{font-size:1.75rem}.mc h3 b{font-size:1.9rem}
+  #equipe .mfl{font-size:.8rem;line-height:1.3;min-height:2.6em}
+  #equipe .moab{font-size:1.12rem}#equipe .mar{font-size:.98rem}
+  .min{padding:22px 22px 24px}
+}
+@media(prefers-reduced-motion:reduce){.mural,.mbg i,.mc::before,.mph img{animation:none}}

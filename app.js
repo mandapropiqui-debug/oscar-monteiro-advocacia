@@ -33,7 +33,7 @@ function onScroll(){
     if(cur!==curSec){curSec=cur}
     const key=cur==='links'||cur==='triagem'?'triagem':cur==='publicos'?'equipe':cur==='onde'?'contato':cur;
     links.forEach(a=>a.classList.toggle('on',a.dataset.s===key));
-    railUpdate();parallax();
+    railUpdate();
   });
 }
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
@@ -48,7 +48,7 @@ function doStamp(){
   const tx=dr.left+dr.width/2-(sr.left+sr.width/2),ty=dr.top+dr.height*.42-(sr.top+sr.height/2);
   stamp.classList.remove('drag');stamp.style.transition='transform .35s cubic-bezier(.5,0,.8,.4)';stamp.style.transform='translate('+tx+'px,'+ty+'px) scale(1.25)';
   openTimers.push(setTimeout(()=>{stamp.style.transition='transform .15s';stamp.style.transform='translate('+tx+'px,'+ty+'px) scale(.9)';
-    sparks(dr.left+dr.width/2,dr.top+dr.height*.42);doc.classList.add('done');try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}
+    sparks(dr.left+dr.width/2,dr.top+dr.height*.42);doc.classList.add('done');try{touched&&navigator.vibrate&&navigator.vibrate(30)}catch(e){}
     stamp.classList.add('used');hint.textContent='Protocolado. Toque para continuar.';track('abertura_carimbo');
     openTimers.push(setTimeout(closeOpen,Math.max(1300,CONFIG.foldAutoMs-CONFIG.stampAutoMs)));},360));
 }
@@ -214,10 +214,6 @@ function railUpdate(){
   $('.line b',railEl).style.transform='scaleY('+p+')';
   stEls.forEach(s=>s.classList.toggle('on',s.getBoundingClientRect().top<vh*.66));
 }
-
-/* ===== equipe: parallax ===== */
-const ph=$('#ph');
-function parallax(){if(!ph||reduce)return;const r=ph.getBoundingClientRect(),c=r.top+r.height/2-innerHeight/2;ph.style.setProperty('--py',clamp(c*.07,-24,24)+'px')}
 
 /* ===== nota Google: contador ===== */
 (function(){const n=$('#nota');if(!n)return;const o=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;o.disconnect();if(reduce)return;const t0=performance.now();(function f(t){const p=clamp((t-t0)/1400,0,1);n.textContent=(5*(1-Math.pow(1-p,3))).toFixed(1).replace('.',',');if(p<1)requestAnimationFrame(f)})(t0)},{threshold:.6});o.observe(n)})();
